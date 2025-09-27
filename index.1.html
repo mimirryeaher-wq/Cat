@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7, #fad0c4, #fbc2eb);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    @keyframes gradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating cat emoji */
+    .cat {
+      position: absolute;
+      bottom: -60px;
+      font-size: 2.5rem;
+      animation: floatCat 12s linear infinite;
+    }
+
+    @keyframes floatCat {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(-400px) scale(1.1); opacity: 0.9; }
+      100% { transform: translateY(-800px) scale(1.2); opacity: 0; }
+    }
+
+    /* Login card */
+    .login-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 2rem;
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      padding: 2px;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffb199, #ffd3a5);
+      background-size: 300% 300%;
+      animation: borderGradient 6s linear infinite;
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      z-index: -1;
+    }
+
+    @keyframes borderGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .login-card h2 {
+      margin: 0 0 1rem;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3, #ffb199);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .reminder {
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      color: #fff;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    button {
+      width: 100%;
+      padding: 0.7rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(90deg, #ff758c, #ff7eb3, #ffb199);
+      color: white;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #ff4d73, #ff758c, #ff9966);
+    }
+
+    .error {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: #ffcccc;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating cats -->
+  <div class="cat" style="left: 10%; animation-delay: 0s;">😺</div>
+  <div class="cat" style="left: 30%; animation-delay: 3s;">🐱</div>
+  <div class="cat" style="left: 55%; animation-delay: 6s;">😸</div>
+  <div class="cat" style="left: 75%; animation-delay: 9s;">😻</div>
+
+  <!-- Background Music -->
+  <audio id="bg-music" autoplay loop>
+    <source src="kiyo.mp3" type="audio/mpeg">
+    Your browser does not support the audio tag.
+  </audio>
+
+  <!-- Login Card -->
+  <div class="login-card">
+    <h2>Welcome 🐾</h2>
+    <div class="reminder">From Master Kiko, pls log in</div>
+    <form id="loginForm">
+      <input type="password" id="password" placeholder="Enter password" required>
+      <button type="submit">Log In</button>
+      <div class="error">Wrong password. Try again.</div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const passwordInput = document.getElementById("password");
+    const errorMsg = document.querySelector(".error");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      if (passwordInput.value === "kikopogi") {
+        window.location.href = "index.2.html"; // redirect to your page
+      } else {
+        errorMsg.style.display = "block";
+      }
+    });
+
+    // Ensure background music auto-plays even with browser restrictions
+    window.addEventListener('load', () => {
+      const music = document.getElementById("bg-music");
+      music.play().catch(() => {
+        console.log("Autoplay blocked, waiting for user interaction");
+        document.body.addEventListener("click", () => music.play(), { once: true });
+      });
+    });
+  </script>
+
+</body>
+</html>
